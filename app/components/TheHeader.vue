@@ -27,57 +27,35 @@ function scrollTo(href: string) {
   <header
     class="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
     :class="isScrolled
-      ? 'bg-ivory/95 backdrop-blur-md shadow-sm py-3'
+      ? 'bg-natural/95 backdrop-blur-md shadow-sm py-3'
       : 'bg-transparent py-6'"
   >
     <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
-      <!-- Logo -->
-      <a
-        href="#inicio"
-        class="relative h-9 flex items-center"
-        @click.prevent="scrollTo('#inicio')"
-      >
-        <!-- Preta: visível no topo (fundo escuro/hero) -->
-        <img
-          src="/logo-mark.png"
-          alt="Pair Interior Design"
-          class="h-9 w-auto absolute inset-0 transition-opacity duration-500"
-          :class="isScrolled ? 'opacity-0' : 'opacity-100'"
-        />
-        <!-- Branca: visível após scroll (fundo ivory) -->
-        <img
-          src="/logo-mark2.png"
-          alt="Pair Interior Design"
-          class="h-9 w-auto transition-opacity duration-500"
-          :class="isScrolled ? 'opacity-100' : 'opacity-0'"
-        />
-      </a>
-
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-10">
         <a
           v-for="link in navLinks"
           :key="link.href"
           :href="link.href"
-          class="font-body text-[0.7rem] tracking-widest uppercase transition-colors duration-300 hover:text-gold relative group"
-          :class="isScrolled ? 'text-bark' : 'text-ivory/80'"
+          class="font-body text-[0.7rem] tracking-widest uppercase transition-colors duration-300 hover:text-rosewood relative group"
+          :class="isScrolled ? 'text-graphite' : 'text-natural/80'"
           @click.prevent="scrollTo(link.href)"
         >
           {{ link.label }}
-          <span class="absolute -bottom-0.5 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full" />
+          <span class="absolute -bottom-0.5 left-0 w-0 h-px bg-rosewood transition-all duration-300 group-hover:w-full" />
         </a>
         <a
           href="#contato"
           class="btn-primary text-[0.65rem] py-2.5 px-5"
-          :class="isScrolled ? '' : 'border-ivory/50 bg-ivory/10 !text-ivory hover:!bg-ivory hover:!text-espresso'"
+          :class="isScrolled ? '' : 'border-natural/50 bg-natural/10 !text-natural hover:!bg-natural hover:!text-charcoal'"
           @click.prevent="scrollTo('#contato')"
-        >Agendar Consulta</a>
+        >Conversar sobre o seu projeto</a>
       </nav>
 
       <!-- Mobile Burger -->
       <button
         class="md:hidden flex flex-col gap-1.5 p-2"
-        :class="isScrolled ? 'text-espresso' : 'text-ivory'"
+        :class="isScrolled ? 'text-charcoal' : 'text-natural'"
         @click="isMenuOpen = !isMenuOpen"
         aria-label="Menu"
       >
@@ -107,21 +85,21 @@ function scrollTo(href: string) {
     >
       <div
         v-if="isMenuOpen"
-        class="md:hidden bg-ivory/98 backdrop-blur-md border-t border-cream px-6 pb-8 pt-6"
+        class="md:hidden bg-natural/98 backdrop-blur-md border-t border-beige px-6 pb-8 pt-6"
       >
         <nav class="flex flex-col gap-5">
           <a
             v-for="link in navLinks"
             :key="link.href"
             :href="link.href"
-            class="font-body text-[0.75rem] tracking-widest uppercase text-bark hover:text-gold transition-colors duration-200"
+            class="font-body text-[0.75rem] tracking-widest uppercase text-graphite hover:text-rosewood transition-colors duration-200"
             @click.prevent="scrollTo(link.href)"
           >{{ link.label }}</a>
           <a
             href="#contato"
             class="btn-primary text-center mt-2"
             @click.prevent="scrollTo('#contato')"
-          >Agendar Consulta</a>
+          >Conversar sobre o seu projeto</a>
         </nav>
       </div>
     </Transition>

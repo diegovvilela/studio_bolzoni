@@ -13,10 +13,10 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   app: {
     head: {
-      title: 'Pair Interior Design — Vanessa Carvalho',
+      title: 'Studio Bolzoni — Arquitetura e Interiores',
       meta: [
-        { name: 'description', content: 'Design de interiores personalizado que une funcionalidade e estética. Projetos residenciais e comerciais por Vanessa Carvalho.' },
-        { name: 'theme-color', content: '#F2EDE5' },
+        { name: 'description', content: 'Projetos autorais de arquitetura e interiores com aquela "bossa" que a gente ama. Por Nicole Bolzoni, criando espaços que acolhem e inspiram.' },
+        { name: 'theme-color', content: '#F5F1EC' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },

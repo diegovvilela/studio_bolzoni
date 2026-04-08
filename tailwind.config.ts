@@ -9,21 +9,24 @@ export default {
     extend: {
       colors: {
         // ── Backgrounds ──────────────────────────────
-        ivory:    '#F2EDE5', // off-white principal (papel timbrado)
-        cream:    '#E8E2D9', // off-white secundário
-        kraft:    '#C9B89A', // neutro médio (capa caderno)
-        warm:     '#F9F6F2',
+        natural:   '#F5F1EC', // off-white quente principal
+        beige:     '#E8DED0', // bege claro natural
+        limestone: '#D9D3CC', // cinza claro neutro
+        warm:      '#FAF8F5', // branco quente
+        // ── Primary brand ────────────────────────────
+        rosewood:  '#A87C7C', // tom rosado principal (do Instagram)
+        mauve:     '#9B6A6C', // variação mais escura do rosewood
         // ── Charcoal scale ───────────────────────────
-        charcoal: '#2C2B2B', // dark principal (cartão escuro)
-        graphite: '#4A4948', // dark secundário
-        stone:    '#7A7775', // cinza médio
+        charcoal:  '#2C2B2B', // dark principal (textos)
+        graphite:  '#4A4948', // dark secundário
+        stone:     '#9B9693', // cinza médio claro
         // ── Accent ───────────────────────────────────
-        gold:     '#B8956A', // dourado/tan (linha timbrado)
+        wood:      '#D4B896', // tom de madeira clara
+        accent:    '#B89A7C', // dourado/madeira para destaques
         // ── Aliases de compatibilidade ───────────────
-        espresso: '#2C2B2B',
-        bark:     '#4A4948',
-        sand:     '#C9B89A',
-        taupe:    '#7A7775',
+        ivory:     '#F5F1EC',
+        cream:     '#E8DED0',
+        gold:      '#B89A7C',
       },
       fontFamily: {
         display: ['"Raleway"', 'sans-serif'],

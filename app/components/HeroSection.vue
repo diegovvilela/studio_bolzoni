@@ -33,6 +33,18 @@ function scrollToSection(href: string) {
     <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pb-24 pt-40 w-full">
       <div class="max-w-2xl">
 
+        <!-- Logo -->
+        <div
+          class="mb-12 transition-all duration-700 delay-100"
+          :class="mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
+        >
+          <img
+            src="/logo-mark.png"
+            alt="Studio Bolzoni"
+            class="h-16 md:h-20 w-auto"
+          />
+        </div>
+
         <!-- Headline -->
         <h1
           class="font-display text-ivory leading-[1.05] transition-all duration-700 delay-200"

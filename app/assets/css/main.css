@@ -5,21 +5,24 @@
 /* ─── CSS Variables ─────────────────────────────── */
 :root {
   /* Backgrounds */
-  --ivory:    #F2EDE5;
-  --cream:    #E8E2D9;
-  --kraft:    #C9B89A;
-  --warm:     #F9F6F2;
+  --natural:   #F5F1EC;
+  --beige:     #E8DED0;
+  --limestone: #D9D3CC;
+  --warm:      #FAF8F5;
+  /* Primary brand */
+  --rosewood:  #A87C7C;
+  --mauve:     #9B6A6C;
   /* Charcoal scale */
-  --charcoal: #2C2B2B;
-  --graphite: #4A4948;
-  --stone:    #7A7775;
+  --charcoal:  #2C2B2B;
+  --graphite:  #4A4948;
+  --stone:     #9B9693;
   /* Accent */
-  --gold:     #B8956A;
+  --wood:      #D4B896;
+  --accent:    #B89A7C;
   /* Aliases */
-  --espresso: #2C2B2B;
-  --bark:     #4A4948;
-  --sand:     #C9B89A;
-  --taupe:    #7A7775;
+  --ivory:     #F5F1EC;
+  --cream:     #E8DED0;
+  --gold:      #B89A7C;
 }
 
 /* ─── Base ──────────────────────────────────────── */
@@ -31,7 +34,7 @@ html {
 }
 
 body {
-  background-color: var(--ivory);
+  background-color: var(--natural);
   color: var(--charcoal);
   font-family: 'DM Sans', sans-serif;
   font-weight: 300;
@@ -65,7 +68,7 @@ body::before {
 .divider-gold {
   width: 3rem;
   height: 1px;
-  background: var(--gold);
+  background: var(--accent);
   display: inline-block;
 }
 
@@ -75,19 +78,20 @@ body::before {
   align-items: center;
   gap: 0.75rem;
   padding: 0.9rem 2.2rem;
-  background: var(--charcoal);
-  color: var(--ivory);
+  background: var(--rosewood);
+  color: var(--natural);
   letter-spacing: 0.18em;
   font-size: 0.7rem;
   font-family: 'DM Sans', sans-serif;
   font-weight: 400;
   text-transform: uppercase;
   transition: background 0.3s ease, color 0.3s ease;
-  border: 1px solid var(--charcoal);
+  border: 1px solid var(--rosewood);
 }
 .btn-primary:hover {
-  background: transparent;
-  color: var(--charcoal);
+  background: var(--mauve);
+  color: var(--natural);
+  border-color: var(--mauve);
 }
 
 .btn-outline {
@@ -96,17 +100,17 @@ body::before {
   gap: 0.75rem;
   padding: 0.9rem 2.2rem;
   background: transparent;
-  color: var(--ivory);
+  color: var(--natural);
   letter-spacing: 0.18em;
   font-size: 0.7rem;
   font-family: 'DM Sans', sans-serif;
   font-weight: 400;
   text-transform: uppercase;
   transition: background 0.3s ease, color 0.3s ease;
-  border: 1px solid rgba(242, 237, 229, 0.5);
+  border: 1px solid rgba(245, 241, 236, 0.5);
 }
 .btn-outline:hover {
-  background: var(--ivory);
+  background: var(--natural);
   color: var(--charcoal);
 }
 
@@ -135,11 +139,11 @@ body::before {
 
 /* ─── Selection color ───────────────────────────── */
 ::selection {
-  background: var(--charcoal);
-  color: var(--ivory);
+  background: var(--rosewood);
+  color: var(--natural);
 }
 
 /* ─── Scrollbar ─────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--ivory); }
-::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 2px; }
+::-webkit-scrollbar-track { background: var(--natural); }
+::-webkit-scrollbar-thumb { background: var(--wood); border-radius: 2px; }

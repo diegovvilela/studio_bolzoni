@@ -31,18 +31,18 @@ async function handleSubmit() {
         <div>
           <div class="flex items-center gap-4 mb-8 reveal">
             <span class="divider-gold" />
-            <span class="font-body text-[0.65rem] tracking-widest3 uppercase text-taupe">Fale conosco</span>
+            <span class="font-body text-[0.65rem] tracking-widest3 uppercase text-stone">Fale conosco</span>
           </div>
 
           <h2
-            class="font-display text-espresso leading-tight mb-6 reveal"
+            class="font-display text-charcoal leading-tight mb-6 reveal"
             style="font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 300;"
           >
             Vamos criar<br />
             <em class="not-italic font-semibold">juntos</em>
           </h2>
 
-          <p class="font-body text-bark/70 leading-relaxed mb-10 reveal text-[0.95rem]">
+          <p class="font-body text-graphite/70 leading-relaxed mb-10 reveal text-[0.95rem]">
             Conte-nos sobre o seu projeto. Agende uma conversa sem compromisso e descubra como podemos transformar seu espaço.
           </p>
 
@@ -51,27 +51,27 @@ async function handleSubmit() {
             <div
               v-for="item in [
                 { icon: '✦', label: 'WhatsApp', value: '+55 (11) 99999-9999', href: 'https://wa.me/5511999999999' },
-                { icon: '◈', label: 'E-mail', value: 'contato@pairinteriores.com.br', href: 'mailto:contato@pairinteriores.com.br' },
-                { icon: '◇', label: 'Instagram', value: '@pair.interiores', href: 'https://instagram.com/pair.interiores' },
+                { icon: '◈', label: 'E-mail', value: 'contato@studiobolzoni.com.br', href: 'mailto:contato@studiobolzoni.com.br' },
+                { icon: '◇', label: 'Instagram', value: '@studiobolzoni', href: 'https://instagram.com/studiobolzoni' },
               ]"
               :key="item.label"
             >
               <a :href="item.href" class="flex items-start gap-4 group">
-                <span class="text-gold text-sm mt-0.5">{{ item.icon }}</span>
+                <span class="text-rosewood text-sm mt-0.5">{{ item.icon }}</span>
                 <div>
-                  <div class="font-body text-[0.6rem] tracking-widest uppercase text-taupe mb-0.5">{{ item.label }}</div>
-                  <div class="font-body text-bark text-sm group-hover:text-gold transition-colors duration-300">{{ item.value }}</div>
+                  <div class="font-body text-[0.6rem] tracking-widest uppercase text-stone mb-0.5">{{ item.label }}</div>
+                  <div class="font-body text-graphite text-sm group-hover:text-rosewood transition-colors duration-300">{{ item.value }}</div>
                 </div>
               </a>
             </div>
           </div>
 
           <!-- Decorative quote -->
-          <blockquote class="mt-16 border-l-2 border-gold/40 pl-6 reveal">
-            <p class="font-display text-espresso/60 text-xl font-light italic leading-relaxed">
-              "Cada espaço tem uma história a ser contada. Minha missão é ajudar você a contá-la."
+          <blockquote class="mt-16 border-l-2 border-rosewood/40 pl-6 reveal">
+            <p class="font-display text-charcoal/60 text-xl font-light italic leading-relaxed">
+              "Espero que vocês se sintam em casa e venham sempre me visitar!"
             </p>
-            <footer class="font-body text-[0.65rem] tracking-widest uppercase text-taupe mt-3">— Vanessa Carvalho</footer>
+            <footer class="font-body text-[0.65rem] tracking-widest uppercase text-stone mt-3">— Nicole Bolzoni</footer>
           </blockquote>
         </div>
 
@@ -80,9 +80,9 @@ async function handleSubmit() {
           <Transition name="fade-form" mode="out-in">
             <!-- Success state -->
             <div v-if="submitted" class="flex flex-col items-center justify-center h-full text-center py-20">
-              <div class="text-gold text-4xl mb-6">◈</div>
-              <h3 class="font-display text-espresso text-3xl font-light mb-3">Mensagem enviada!</h3>
-              <p class="font-body text-bark/60 text-sm leading-relaxed max-w-xs">
+              <div class="text-rosewood text-4xl mb-6">◈</div>
+              <h3 class="font-display text-charcoal text-3xl font-light mb-3">Mensagem enviada!</h3>
+              <p class="font-body text-graphite/60 text-sm leading-relaxed max-w-xs">
                 Obrigada pelo contato. Entrarei em breve para conversarmos sobre o seu projeto.
               </p>
               <button
@@ -153,11 +153,11 @@ async function handleSubmit() {
 
 <style scoped>
 .form-label {
-  @apply block font-body text-[0.6rem] tracking-widest uppercase text-taupe mb-1.5;
+  @apply block font-body text-[0.6rem] tracking-widest uppercase text-stone mb-1.5;
 }
 .form-input {
-  @apply w-full bg-ivory border border-sand/40 text-espresso font-body text-sm px-4 py-3
-    placeholder:text-bark/30 focus:outline-none focus:border-gold transition-colors duration-200;
+  @apply w-full bg-natural border border-wood/40 text-charcoal font-body text-sm px-4 py-3
+    placeholder:text-graphite/30 focus:outline-none focus:border-rosewood transition-colors duration-200;
   font-weight: 300;
 }
 

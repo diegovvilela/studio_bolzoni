@@ -30,7 +30,7 @@ function next() { current.value = (current.value + 1) % testimonials.length }
 </script>
 
 <template>
-  <section class="section-padding bg-espresso/95 overflow-hidden">
+  <section class="section-padding bg-charcoal/95 overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -39,7 +39,7 @@ function next() { current.value = (current.value + 1) % testimonials.length }
         <div>
           <div class="flex items-center gap-4 mb-8 reveal">
             <span class="divider-gold" />
-            <span class="font-body text-[0.65rem] tracking-widest3 uppercase text-sand/60">Depoimentos</span>
+            <span class="font-body text-[0.65rem] tracking-widest3 uppercase text-wood/60">Depoimentos</span>
           </div>
           <h2
             class="font-display text-ivory leading-tight reveal"
@@ -48,7 +48,7 @@ function next() { current.value = (current.value + 1) % testimonials.length }
             O que dizem<br />
             <em class="not-italic font-semibold">nossos clientes</em>
           </h2>
-          <p class="font-body text-sand/50 text-[0.9rem] leading-relaxed mt-6 max-w-sm reveal">
+          <p class="font-body text-wood/50 text-[0.9rem] leading-relaxed mt-6 max-w-sm reveal">
             A satisfação de cada cliente é a maior prova do nosso trabalho.
           </p>
         </div>
@@ -56,28 +56,28 @@ function next() { current.value = (current.value + 1) % testimonials.length }
         <!-- Right: testimonial card -->
         <div class="reveal">
           <Transition name="fade-quote" mode="out-in">
-            <div :key="current" class="bg-ivory/5 border border-ivory/10 p-8 lg:p-10 relative">
+            <div :key="current" class="bg-natural/5 border border-natural/10 p-8 lg:p-10 relative">
               <!-- Quote mark -->
-              <div class="font-display text-gold/20 text-8xl leading-none absolute top-4 right-8 select-none">"</div>
+              <div class="font-display text-rosewood/20 text-8xl leading-none absolute top-4 right-8 select-none">"</div>
 
-              <p class="font-display text-ivory/80 text-xl lg:text-2xl font-light leading-relaxed mb-8 relative z-10">
+              <p class="font-display text-natural/80 text-xl lg:text-2xl font-light leading-relaxed mb-8 relative z-10">
                 "{{ activeTestimonial.quote }}"
               </p>
 
               <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center flex-shrink-0">
-                  <span class="font-display text-gold text-sm">{{ activeTestimonial.initial }}</span>
+                <div class="w-10 h-10 rounded-full bg-rosewood/20 border border-rosewood/30 flex items-center justify-center flex-shrink-0">
+                  <span class="font-display text-rosewood text-sm">{{ activeTestimonial.initial }}</span>
                 </div>
                 <div>
-                  <div class="font-body text-ivory text-sm font-medium">{{ activeTestimonial.author }}</div>
-                  <div class="font-body text-sand/50 text-[0.72rem]">{{ activeTestimonial.role }}</div>
+                  <div class="font-body text-natural text-sm font-medium">{{ activeTestimonial.author }}</div>
+                  <div class="font-body text-wood/50 text-[0.72rem]">{{ activeTestimonial.role }}</div>
                 </div>
               </div>
 
               <!-- Navigation -->
-              <div class="flex items-center gap-4 mt-8 pt-6 border-t border-ivory/10">
+              <div class="flex items-center gap-4 mt-8 pt-6 border-t border-natural/10">
                 <button
-                  class="w-9 h-9 border border-ivory/20 flex items-center justify-center text-sand/60 hover:border-gold hover:text-gold transition-colors duration-300"
+                  class="w-9 h-9 border border-natural/20 flex items-center justify-center text-wood/60 hover:border-rosewood hover:text-rosewood transition-colors duration-300"
                   @click="prev"
                   aria-label="Depoimento anterior"
                 >
@@ -90,12 +90,12 @@ function next() { current.value = (current.value + 1) % testimonials.length }
                     v-for="(_, i) in testimonials"
                     :key="i"
                     class="h-px transition-all duration-300"
-                    :class="i === current ? 'w-6 bg-gold' : 'w-3 bg-ivory/20'"
+                    :class="i === current ? 'w-6 bg-rosewood' : 'w-3 bg-natural/20'"
                     @click="current = i"
                   />
                 </div>
                 <button
-                  class="w-9 h-9 border border-ivory/20 flex items-center justify-center text-sand/60 hover:border-gold hover:text-gold transition-colors duration-300"
+                  class="w-9 h-9 border border-natural/20 flex items-center justify-center text-wood/60 hover:border-rosewood hover:text-rosewood transition-colors duration-300"
                   @click="next"
                   aria-label="Próximo depoimento"
                 >

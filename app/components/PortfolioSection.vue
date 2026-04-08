@@ -8,48 +8,90 @@ function scrollToContact() {
 }
 
 const projects = [
-  { // projects[0] is accessed via computed
-    title: 'Apartamento Contemporâneo',
+  {
+    id: 'marajoara',
+    title: 'Apartamento Marajoara',
     location: 'São Paulo, SP',
     category: 'Residencial',
-    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80&auto=format&fit=crop',
-    size: 'large',
+    description: 'Transformação completa de banheiro com marcenaria sob medida, revestimentos novos e iluminação planejada.',
+    images: [
+      {
+        label: 'Antes',
+        src: '/marajoara/Captura de tela 2026-04-08 131748.png',
+      },
+      {
+        label: 'Projeto',
+        src: '/marajoara/Captura de tela 2026-04-08 131809.png',
+      },
+      {
+        label: 'Final',
+        src: '/marajoara/Captura de tela 2026-04-08 131840.png',
+      },
+    ],
   },
   {
-    title: 'Escritório Corporativo',
+    id: 'agua',
+    title: 'Casa Água',
     location: 'São Paulo, SP',
-    category: 'Comercial',
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80&auto=format&fit=crop',
-    size: 'small',
+    category: 'Home Office',
+    description: 'Projeto completo de escritório home office com marcenaria planejada, revestimentos e layout funcional.',
+    images: [
+      {
+        label: 'Antes',
+        src: '/agua/Captura de tela 2026-04-08 133500.png',
+      },
+      {
+        label: 'Antes 2',
+        src: '/agua/Captura de tela 2026-04-08 133519.png',
+      },
+      {
+        label: 'Projeto',
+        src: '/agua/Captura de tela 2026-04-08 133543.png',
+      },
+      {
+        label: 'Projeto 2',
+        src: '/agua/Captura de tela 2026-04-08 133605.png',
+      },
+    ],
   },
-  {
-    title: 'Sala de Estar Minimalista',
-    location: 'Campinas, SP',
-    category: 'Residencial',
-    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80&auto=format&fit=crop',
-    size: 'small',
-  },
-  {
-    title: 'Suite Master Luxury',
-    location: 'Alphaville, SP',
-    category: 'Residencial',
-    image: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=900&q=80&auto=format&fit=crop',
-    size: 'medium',
-  },
-  {
-    title: 'Cozinha Integrada',
-    location: 'São Paulo, SP',
-    category: 'Residencial',
-    image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80&auto=format&fit=crop',
-    size: 'medium',
-  },
-] as const
+]
 
-const featuredProject = computed(() => projects[0]!)
+const activeProjectIndex = ref(0)
+const activeImageIndex = ref(0)
+
+const activeProject = computed(() => projects[activeProjectIndex.value]!)
+const activeImage = computed(() => activeProject.value.images[activeImageIndex.value]!)
+
+function nextImage() {
+  if (activeImageIndex.value < activeProject.value.images.length - 1) {
+    activeImageIndex.value++
+  } else if (activeProjectIndex.value < projects.length - 1) {
+    activeProjectIndex.value++
+    activeImageIndex.value = 0
+  }
+}
+
+function prevImage() {
+  if (activeImageIndex.value > 0) {
+    activeImageIndex.value--
+  } else if (activeProjectIndex.value > 0) {
+    activeProjectIndex.value--
+    activeImageIndex.value = projects[activeProjectIndex.value].images.length - 1
+  }
+}
+
+function selectProject(index: number) {
+  activeProjectIndex.value = index
+  activeImageIndex.value = 0
+}
+
+function selectImage(index: number) {
+  activeImageIndex.value = index
+}
 </script>
 
 <template>
-  <section id="portfolio" class="section-padding bg-ivory overflow-hidden">
+  <section id="portfolio" class="section-padding bg-natural overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
 
       <!-- Header -->
@@ -57,68 +99,189 @@ const featuredProject = computed(() => projects[0]!)
         <div>
           <div class="flex items-center gap-4 mb-6 reveal">
             <span class="divider-gold" />
-            <span class="font-body text-[0.65rem] tracking-widest3 uppercase text-taupe">Projetos realizados</span>
+            <span class="font-body text-[0.65rem] tracking-widest3 uppercase text-stone">Transformações</span>
           </div>
           <h2
-            class="font-display text-espresso leading-tight reveal"
+            class="font-display text-charcoal leading-tight reveal"
             style="font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 300;"
           >
-            Nosso <em class="not-italic font-semibold">portfólio</em>
+            Antes <span class="text-rosewood">&</span> <em class="not-italic font-semibold">Depois</em>
           </h2>
         </div>
-        <a
-          href="#contato"
-          class="btn-primary self-start reveal"
-          @click.prevent="scrollToContact()"
-        >
-          Ver todos os projetos
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <p class="font-body text-graphite/70 text-[0.9rem] leading-relaxed max-w-md reveal">
+          Projetos reais que mostram a transformação completa dos espaços. Veja o potencial que seu imóvel pode ter.
+        </p>
       </div>
 
-      <!-- Masonry-style grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Large featured item -->
-        <div class="lg:col-span-2 lg:row-span-2 img-hover group relative overflow-hidden reveal">
-          <div class="aspect-[4/3] lg:aspect-auto lg:h-full min-h-[300px]">
-            <img
-              :src="featuredProject.image"
-              :alt="featuredProject.title"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-            <div class="font-body text-[0.6rem] tracking-widest3 uppercase text-gold mb-1">{{ featuredProject.category }}</div>
-            <div class="font-display text-ivory text-2xl font-light">{{ featuredProject.title }}</div>
-            <div class="font-body text-sand/70 text-xs mt-1">{{ featuredProject.location }}</div>
-          </div>
+      <!-- Project Tabs -->
+      <div class="flex gap-4 mb-8 reveal overflow-x-auto pb-2">
+        <button
+          v-for="(project, i) in projects"
+          :key="project.id"
+          class="font-body text-[0.7rem] tracking-widest uppercase px-6 py-3 border-2 transition-all duration-300 whitespace-nowrap"
+          :class="activeProjectIndex === i
+            ? 'bg-rosewood text-natural border-rosewood'
+            : 'bg-transparent text-graphite border-stone/30 hover:border-rosewood/50'"
+          @click="selectProject(i)"
+        >
+          {{ project.title }}
+        </button>
+      </div>
+
+      <!-- Main Before/After Display -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        
+        <!-- Left: Image Display -->
+        <div class="lg:col-span-8 reveal">
+          <Transition name="fade-image" mode="out-in">
+            <div :key="`${activeProjectIndex}-${activeImageIndex}`" class="relative">
+              <!-- Stage Buttons (Antes, Projeto, Final) -->
+              <div class="absolute top-4 right-4 z-20 flex gap-2">
+                <button
+                  v-for="(image, i) in activeProject.images"
+                  :key="i"
+                  class="px-4 py-2 text-xs font-body tracking-wider uppercase transition-all duration-300"
+                  :class="i === activeImageIndex 
+                    ? 'bg-rosewood text-natural' 
+                    : 'bg-natural/90 text-charcoal hover:bg-natural'"
+                  @click="selectImage(i)"
+                >
+                  {{ image.label }}
+                </button>
+              </div>
+
+              <!-- Image Container -->
+              <div class="relative aspect-[4/3] overflow-hidden bg-limestone">
+                <Transition name="fade-slide" mode="out-in">
+                  <img
+                    :key="activeImage.src"
+                    :src="activeImage.src"
+                    :alt="`${activeProject.title} - ${activeImage.label}`"
+                    class="w-full h-full object-cover"
+                  />
+                </Transition>
+
+                <!-- Label Badge -->
+                <div class="absolute bottom-4 left-4 bg-charcoal/80 backdrop-blur-sm px-4 py-2">
+                  <span class="font-body text-natural text-xs tracking-widest uppercase">
+                    {{ activeImage.label }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Navigation Arrows -->
+              <div class="flex items-center justify-between mt-6">
+                <button
+                  class="w-10 h-10 border border-stone/30 flex items-center justify-center text-graphite hover:border-rosewood hover:text-rosewood transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed"
+                  :disabled="activeProjectIndex === 0 && activeImageIndex === 0"
+                  @click="prevImage"
+                  aria-label="Imagem anterior"
+                >
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                    <path d="M13 7H1M6 2L1 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+
+                <div class="text-center">
+                  <div class="font-body text-[0.65rem] tracking-widest uppercase text-stone mb-1">
+                    {{ activeProject.title }}
+                  </div>
+                  <div class="flex gap-1.5 justify-center">
+                    <span
+                      v-for="(image, i) in activeProject.images"
+                      :key="i"
+                      class="h-1 rounded-full transition-all duration-300"
+                      :class="i === activeImageIndex ? 'w-8 bg-rosewood' : 'w-1 bg-stone/30'"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  class="w-10 h-10 border border-stone/30 flex items-center justify-center text-graphite hover:border-rosewood hover:text-rosewood transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed"
+                  :disabled="activeProjectIndex === projects.length - 1 && activeImageIndex === activeProject.images.length - 1"
+                  @click="nextImage"
+                  aria-label="Próxima imagem"
+                >
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                    <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </Transition>
         </div>
 
-        <!-- Smaller items -->
-        <div
-          v-for="(project, i) in projects.slice(1)"
-          :key="project.title"
-          class="img-hover group relative overflow-hidden reveal"
-          :style="`transition-delay: ${(i + 1) * 100}ms`"
-        >
-          <div class="aspect-[4/3]">
-            <img
-              :src="project.image"
-              :alt="project.title"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          <div class="absolute bottom-0 left-0 right-0 p-5 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-            <div class="font-body text-[0.55rem] tracking-widest3 uppercase text-gold mb-1">{{ project.category }}</div>
-            <div class="font-display text-ivory text-lg font-light">{{ project.title }}</div>
-            <div class="font-body text-sand/70 text-xs mt-0.5">{{ project.location }}</div>
-          </div>
+        <!-- Right: Project Info -->
+        <div class="lg:col-span-4 reveal">
+          <Transition name="fade-content" mode="out-in">
+            <div :key="activeProjectIndex" class="lg:sticky lg:top-32">
+              <div class="font-body text-[0.6rem] tracking-widest3 uppercase text-rosewood mb-4">
+                {{ activeProject.category }}
+              </div>
+              
+              <h3 class="font-display text-charcoal text-3xl font-light mb-3 leading-tight">
+                {{ activeProject.title }}
+              </h3>
+              
+              <div class="flex items-center gap-2 text-stone text-sm mb-6">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span class="font-body text-[0.85rem]">{{ activeProject.location }}</span>
+              </div>
+
+              <p class="font-body text-graphite/70 leading-relaxed text-[0.95rem] mb-8">
+                {{ activeProject.description }}
+              </p>
+
+              <a
+                href="#contato"
+                class="btn-primary w-full justify-center"
+                @click.prevent="scrollToContact()"
+              >
+                Quero meu projeto
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </Transition>
         </div>
       </div>
     </div>
   </section>
 </template>
+
+<style scoped>
+.fade-image-enter-active,
+.fade-image-leave-active {
+  transition: opacity 0.4s ease;
+}
+.fade-image-enter-from,
+.fade-image-leave-to {
+  opacity: 0;
+}
+
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateX(20px);
+}
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.fade-content-enter-active,
+.fade-content-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-content-enter-from,
+.fade-content-leave-to {
+  opacity: 0;
+}
+</style>
